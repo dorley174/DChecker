@@ -18,6 +18,12 @@ testing. A [separate CSV](data/demo/reviews.csv) contains 12 new reviews for bat
 prediction. See the [annotation guide](docs/annotation.md) for the label definitions,
 mixed cases and exclusions.
 
+The [experiment report](docs/demo-results.md) shows why the counts need review.
+The model's macro-F1 was 0.348 versus 0.185 for the majority baseline. Both got
+five reviews right, and the model missed every negative review. Its modest share
+error of 5.13 percentage points hides those mistakes. These synthetic data only
+exercise the software.
+
 To preview the page locally, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs`
 and open <http://127.0.0.1:8000/>.
 
@@ -110,4 +116,15 @@ the first text and its metadata. Conflicting annotations or invalid dates cause 
 error. Unresolved rows are counted and excluded during training. Near-duplicate
 groups and removal of personal identifiers require human review.
 
-Run `python -m pytest` for the local test suite.
+## Verification
+
+```powershell
+python -m pytest
+python -m ruff check
+python -m ruff format --check
+```
+
+The tests retrain the example in a temporary directory, check fold separation and
+compare fresh predictions with both the public snapshot and the sample export.
+The Streamlit tests also cover an untrained checkout, product and date selection,
+and the behavior of the sentiment filter. No public page is updated by training.
