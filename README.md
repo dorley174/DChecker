@@ -35,6 +35,36 @@ On macOS or Linux, activate with `source .venv/bin/activate`. Keep private input
 `private/` and generated models and results in `artifacts/`. Both directories are ignored
 by Git. Remove personal identifiers before processing a file.
 
+## Train and evaluate
+
+```powershell
+python -m dchecker train data/demo/train.csv --test-size 13
+```
+
+For the demo this reserves 13 examples to match the planned 47/13 split. For other
+files omit `--test-size` to target 20%. Use stable IDs and archive the original CSV
+to repeat a run. The default seed is 42. The command replaces files in `artifacts/`.
+Use `--output artifacts/run-name` for a separate experiment.
+
+| Output | Contents |
+| --- | --- |
+| `model.joblib` | Fitted TF-IDF vectorizer and logistic regression in a single pipeline |
+| `metrics.json` | Input digest, cleaning counts, seed, split and fold IDs, all 12 CV results, best parameters and both held-out evaluations |
+| `held_out.json` | Original held-out texts with reference labels, model predictions and baseline predictions |
+
+Load only trusted, locally trained joblib files. These artifacts may contain sensitive
+words or whole reviews. Keep them private.
+
+Model selection uses five common stratified folds within the development sample.
+Pilot groups stay in development. When group sizes differ, the split searches for
+whole groups close to the target size and class counts. It may be approximate.
+Each fold learns its own vocabulary and IDF weights, retaining words like *not* and
+*isn't*. The grid crosses word unigrams or unigrams plus bigrams with unweighted or
+balanced training and `C` in `{0.1, 1, 10}`. The highest mean validation macro-F1 wins.
+Ties prefer unigrams, then no weighting, then smaller C. The baseline uses the most
+frequent training label in each fold. The final fit uses all development examples.
+The test labels never select a model.
+
 ## Input format
 
 Use a comma-separated UTF-8 file with a header. A byte order mark is accepted.
