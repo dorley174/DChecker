@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review sentiment · DChecker</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #172f39;
+      --muted: #526771;
+      --line: #dce4e6;
+      --label: #345579;
+      --prediction: #00786d;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: var(--ink);
+    }
+    body { max-width: 56rem; margin: auto; padding: 0 5% 3rem; }
+    header, .controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    header { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--prediction); text-underline-offset: .2em; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin-top: 2rem; }
+    h2 { font-size: 1.55rem; }
+    p { margin: .55rem 0 0; color: var(--muted); max-width: 74ch; }
+    section { margin-top: 2rem; }
+    label, select, header a, #summary, #visible { font-size: .9rem; }
+    select { color: inherit; background: white; padding: .45rem; margin-left: .3rem; border: 1px solid #95a7ae; border-radius: .25rem; }
+    input { accent-color: var(--prediction); vertical-align: middle; width: 1.1rem; height: 1.1rem; }
+    select, input, label { cursor: pointer; }
+    dl { margin: .8rem 0 0; border-bottom: 1px solid var(--line); }
+    dl > div { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem; border-top: 1px solid var(--line); padding: .85rem 0; }
+    dt { grid-row: span 2; align-self: center; font-weight: 600; }
+    dd { margin: 0; display: grid; grid-template-columns: 5rem 1fr 4rem 5rem; gap: .55rem; align-items: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .track { height: .75rem; background: #edf1f3; }
+    .bar { display: block; height: 100%; background: var(--label); }
+    dd:last-child .bar { background: var(--prediction); }
+    .share, .count { text-align: right; }
+    .count, small { color: var(--muted); }
+    table { width: 100%; margin-top: .8rem; border-collapse: collapse; text-align: left; }
+    th, td { padding: .8rem .7rem .8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead { font-size: .9rem; background: #f3f6f7; }
+    thead th:first-child { padding-left: .6rem; }
+    td { width: 17%; }
+    tbody th { font-weight: 400; }
+    small, .error strong { display: block; font-size: .8rem; }
+    small { margin-bottom: .2rem; }
+    .error { color: #983e17; }
+    .mobile { display: none; }
+    @media (max-width: 38rem) {
+      dl > div { grid-template-columns: 1fr; }
+      dd { grid-template-columns: 4.5rem 1fr 3.5rem 4rem; gap: .35rem; font-size: .85rem; }
+      table, tbody { display: block; }
+      thead { position: absolute; clip-path: inset(50%); }
+      tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding: .9rem 0; gap: .45rem; }
+      tbody th { grid-column: span 2; }
+      tbody th, td { padding: 0; border: 0; width: auto; }
+      .mobile { display: block; color: var(--muted); font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>DChecker</strong>
+    <a href="https://github.com/dorley174/DChecker">View source on GitHub</a>
+  </header>
+  <main>
+    <h1>Review sentiment</h1>
+    <p>We used 47 synthetic headphone reviews to develop a TF-IDF logistic regression
+      model and held out 13 for this comparison. The sample is too small and artificial
+      to judge performance on real reviews or draw conclusions about a brand.</p>
+    <noscript>Enable JavaScript to explore the <a href="./demo.json">sample data</a>.</noscript>
+    <p role="alert" id="failure" hidden>Could not load the sample. Reload this page or check the <a href="./demo.json">data file</a>.</p>
+    <div id="report" hidden>
+      <section aria-labelledby="shares">
+        <div class="controls">
+          <h2 id="shares">Sentiment shares</h2>
+          <label>Product
+            <select id="product">
+              <option value="">All products</option>
+              <option>Arc One</option>
+              <option>Arc Air</option>
+            </select>
+          </label>
+        </div>
+        <p id="summary" role="status"></p>
+        <dl id="chart"></dl>
+      </section>
+      <section aria-labelledby="details">
+        <div class="controls">
+          <h2 id="details">Review details</h2>
+          <label><input id="errors" type="checkbox"> Show errors only</label>
+        </div>
+        <p id="visible" role="status"></p>
+        <table aria-labelledby="details">
+          <thead><tr><th scope="col">Review</th><th scope="col">Label</th><th scope="col">Prediction</th></tr></thead>
+          <tbody id="reviews"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script>
+    const product = document.querySelector('#product');
+    const errorsOnly = document.querySelector('#errors');
+    const sentiments = ['negative', 'neutral', 'positive'];
+    const title = text => text[0].toUpperCase() + text.slice(1);
+    const mismatch = row => row.label !== row.prediction;
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function group(rows, sentiment) {
+      const pair = element('div');
+      pair.append(element('dt', title(sentiment)));
+      for (const [field, name] of [['label', 'Labeled'], ['prediction', 'Predicted']]) {
+        const n = rows.filter(row => row[field] === sentiment).length;
+        const percent = 100 * n / rows.length;
+        const line = element('dd', name);
+        const track = element('span', '', 'track');
+        const bar = element('span', '', 'bar');
+        bar.style.width = percent + '%';
+        track.append(bar);
+        line.append(track, element('b', percent.toFixed(1) + '%', 'share'),
+          element('span', n + ' of ' + rows.length, 'count'));
+        pair.append(line);
+      }
+      return pair;
+    }
+
+    function review(row) {
+      const tr = element('tr');
+      const text = element('th', row.text);
+      text.scope = 'row';
+      text.prepend(element('small', [row.review_id, row.product, row.date].join(' · ')));
+      tr.append(text);
+      for (const field of ['label', 'prediction']) {
+        const cell = element('td', title(row[field]));
+        const heading = element('span', title(field), 'mobile');
+        heading.setAttribute('aria-hidden', 'true');
+        cell.prepend(heading);
+        if (field === 'prediction' && mismatch(row)) {
+          cell.className = 'error';
+          cell.append(element('strong', 'Error'));
+        }
+        tr.append(cell);
+      }
+      return tr;
+    }
+
+    function render(data) {
+      const rows = data.filter(row => !product.value || row.product === product.value);
+      const errors = rows.filter(mismatch);
+      const visible = errorsOnly.checked ? errors : rows;
+      document.querySelector('#summary').textContent =
+        rows.length + ' held-out reviews · ' + errors.length + (errors.length === 1 ? ' error' : ' errors');
+      const groups = rows.length ? sentiments.map(s => group(rows, s)) : [];
+      document.querySelector('#chart').replaceChildren(...groups);
+      document.querySelector('#visible').textContent =
+        'Showing ' + visible.length + ' of ' + rows.length + ' reviews. The chart includes the full product selection.';
+      document.querySelector('#reviews').replaceChildren(...visible.map(review));
+    }
+
+    async function load() {
+      try {
+        const result = await fetch('./demo.json');
+        if (!result.ok) throw new Error('Sample unavailable');
+        const data = await result.json();
+        render(data);
+        product.addEventListener('change', () => render(data));
+        errorsOnly.addEventListener('change', () => render(data));
+        document.querySelector('#report').hidden = false;
+      } catch {
+        document.querySelector('#failure').hidden = false;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

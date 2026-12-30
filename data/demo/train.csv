@@ -1,0 +1,61 @@
+review_id,text,product,date,label,mixed
+T001,"I can wear these over my glasses all afternoon. The soft pads are so comfortable.",Arc One,2026-03-02,positive,0
+T002,"The box contained the headphones, a charging cable and a folded guide.",Arc Air,2026-03-05,neutral,0
+T003,"The left side cuts out every time I turn my head. Sending them back.",Arc One,2026-03-06,negative,0
+T004,"I love how clear the voices sound in my audiobooks.",Arc Air,2026-03-09,positive,0
+T005,"Not impressed. The bass drowns out the vocals even at low volume.",Arc Air,2026-03-11,negative,0
+T006,"The case is bulky, but the sound is excellent. I'd buy these again.",Arc Air,2026-03-11,positive,1
+T007,"I use the cable at my desk and Bluetooth on the train.",Arc One,2026-03-16,neutral,0
+T008,"Pairing with my laptop took seconds and the connection has been rock solid.",Arc One,2026-03-20,positive,0
+T009,"The volume buttons sit on the back of the right ear cup.",Arc One,2026-03-21,neutral,0
+T010,"Comfortable at first, but the headband cracked after a week. A waste of money.",Arc Air,2026-03-29,negative,1
+T011,"I ordered the blue pair in March and received it on Monday.",Arc Air,2026-04-01,neutral,0
+T012,"No more aching ears on long flights. These are a keeper.",Arc Air,2026-04-04,positive,0
+T013,"My team says the microphone makes me sound like I'm underwater. Useless for calls.",Arc One,2026-04-05,negative,0
+T014,"Great battery life! One charge gets me through a whole work week.",Arc One,2026-04-09,positive,0
+T015,"I finally hear the quiet guitar behind the vocals. Beautiful detail.",Arc One,2026-04-11,positive,0
+T016,"Pressing the middle button twice skips to the next track.",Arc One,2026-04-14,neutral,0
+T017,"The hiss between songs is unbearable.",Arc Air,2026-04-17,negative,0
+T018,"I like the controls, but the headphones keep losing connection. I can't recommend them.",Arc One,2026-04-19,negative,1
+T019,"The microphone picks up my voice clearly even in a busy office. Very happy with it.",Arc Air,2026-04-23,positive,0
+T020,"These are over-ear headphones with a sliding headband.",Arc Air,2026-04-26,neutral,0
+T021,"The ear pads get hot and sticky after ten minutes. I regret buying these.",Arc Air,2026-05-01,negative,0
+T022,"Snug fit without any pressure on my temples. Just what I wanted.",Arc One,2026-05-03,positive,0
+T023,"I wish the cable were longer, but overall I'm delighted with the sound.",Arc Air,2026-05-06,positive,1
+T024,"Great, another dropped call. These are going straight back.",Arc One,2026-05-10,negative,0
+T025,"A full charge took two hours using the USB port on my computer.",Arc One,2026-05-12,neutral,0
+T026,"The ear cups rotate and lie flat inside the case.",Arc Air,2026-05-14,neutral,0
+T027,"The bass is punchy without burying the drums. Love listening to live sets on these.",Arc Air,2026-05-18,positive,0
+T028,"Even at maximum volume I can barely hear my podcasts. Very disappointing.",Arc Air,2026-05-19,negative,0
+T029,"My phone lists the battery level next to the Bluetooth icon.",Arc One,2026-05-24,neutral,0
+T030,"Excellent value for the price.",Arc One,2026-05-28,positive,0
+T031,"The noise cancellation makes my commute so much quieter. Worth every penny.",Arc Air,2026-06-02,positive,0
+T032,"Pairing is easy, but the delay makes movies unwatchable. I'm returning this pair.",Arc One,2026-06-05,negative,1
+T033,"I switched from the small pads to the larger set yesterday.",Arc Air,2026-06-05,neutral,0
+T034,"I don't have to turn the volume up to hear dialogue anymore. Very pleased.",Arc One,2026-06-08,positive,0
+T035,"The battery won't hold a charge overnight.",Arc One,2026-06-12,negative,0
+T036,"Flimsy hinges. One snapped while I was folding the headphones.",Arc Air,2026-06-16,negative,0
+T037,"I have used them with a tablet and two different phones.",Arc Air,2026-06-18,neutral,0
+T038,"Switching between my phone and laptop is effortless.",Arc One,2026-06-21,positive,0
+T039,"The microphone is weak, but I bought these for music and I love them.",Arc Air,2026-06-25,positive,1
+T040,"The light changes from orange to white when charging finishes.",Arc One,2026-06-28,neutral,0
+T041,"The manual gives instructions for replacing the ear pads.",Arc One,2026-07-02,neutral,0
+T042,"The noise cancellation barely makes a difference on the bus. Not worth the extra cost.",Arc Air,2026-07-04,negative,0
+T043,"Clear calls and no dropouts in three months. I'd recommend these for remote work.",Arc Air,2026-07-09,positive,0
+T044,"I keep the headphones on a stand beside my monitor.",Arc One,2026-07-12,neutral,0
+T045,"They fold small enough for my coat pocket. So handy for travel.",Arc One,2026-07-14,positive,0
+T046,"The headband still feels sturdy after a year of daily use. A great purchase.",Arc Air,2026-07-15,positive,0
+T047,"The sound is clear, but the tight fit gives me headaches. Overall a bad purchase.",Arc One,2026-07-17,negative,1
+T048,"The included cable has a straight plug at each end.",Arc Air,2026-07-20,neutral,0
+T049,"I can't get the right ear cup to play anything. Dead on arrival.",Arc Air,2026-07-24,negative,0
+T050,"Finally, buttons I can find by touch even with gloves on. Brilliant design.",Arc One,2026-07-28,positive,0
+T051,"These stay in place when I run and feel incredibly light.",Arc One,2026-08-03,positive,0
+T052,"I usually listen to music for an hour before bed.",Arc Air,2026-08-05,neutral,0
+T053,"The charging port is loose and the cable falls out. Poor build quality.",Arc One,2026-08-08,negative,0
+T054,"The microphone can be muted with a switch on the left side.",Arc Air,2026-08-10,neutral,0
+T055,"Much better battery life than my old pair. I'm glad I upgraded.",Arc Air,2026-08-13,positive,0
+T056,"I expected clear highs but got a harsh metallic sound. Would not buy again.",Arc Air,2026-08-15,negative,0
+T057,"Setup was frustrating, but the comfortable fit won me over. I'm keeping them.",Arc One,2026-08-19,positive,1
+T058,"The touch controls pause my music whenever I adjust the fit. Infuriating.",Arc One,2026-08-23,negative,0
+T059,"My pair weighs 240 grams without the case.",Arc One,2026-08-25,neutral,0
+T060,"I was worried about sound leaking out, but my desk mate can't hear a thing. Perfect for the office.",Arc Air,2026-08-29,positive,0

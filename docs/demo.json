@@ -1,0 +1,106 @@
+[
+  {
+    "review_id": "T021",
+    "text": "The ear pads get hot and sticky after ten minutes. I regret buying these.",
+    "product": "Arc Air",
+    "date": "2026-05-01",
+    "label": "negative",
+    "prediction": "neutral"
+  },
+  {
+    "review_id": "T038",
+    "text": "Switching between my phone and laptop is effortless.",
+    "product": "Arc One",
+    "date": "2026-06-21",
+    "label": "positive",
+    "prediction": "positive"
+  },
+  {
+    "review_id": "T044",
+    "text": "I keep the headphones on a stand beside my monitor.",
+    "product": "Arc One",
+    "date": "2026-07-12",
+    "label": "neutral",
+    "prediction": "negative"
+  },
+  {
+    "review_id": "T040",
+    "text": "The light changes from orange to white when charging finishes.",
+    "product": "Arc One",
+    "date": "2026-06-28",
+    "label": "neutral",
+    "prediction": "neutral"
+  },
+  {
+    "review_id": "T035",
+    "text": "The battery won't hold a charge overnight.",
+    "product": "Arc One",
+    "date": "2026-06-12",
+    "label": "negative",
+    "prediction": "neutral"
+  },
+  {
+    "review_id": "T020",
+    "text": "These are over-ear headphones with a sliding headband.",
+    "product": "Arc Air",
+    "date": "2026-04-26",
+    "label": "neutral",
+    "prediction": "positive"
+  },
+  {
+    "review_id": "T046",
+    "text": "The headband still feels sturdy after a year of daily use. A great purchase.",
+    "product": "Arc Air",
+    "date": "2026-07-15",
+    "label": "positive",
+    "prediction": "negative"
+  },
+  {
+    "review_id": "T039",
+    "text": "The microphone is weak, but I bought these for music and I love them.",
+    "product": "Arc Air",
+    "date": "2026-06-25",
+    "label": "positive",
+    "prediction": "positive"
+  },
+  {
+    "review_id": "T055",
+    "text": "Much better battery life than my old pair. I'm glad I upgraded.",
+    "product": "Arc Air",
+    "date": "2026-08-13",
+    "label": "positive",
+    "prediction": "positive"
+  },
+  {
+    "review_id": "T023",
+    "text": "I wish the cable were longer, but overall I'm delighted with the sound.",
+    "product": "Arc Air",
+    "date": "2026-05-06",
+    "label": "positive",
+    "prediction": "negative"
+  },
+  {
+    "review_id": "T007",
+    "text": "I use the cable at my desk and Bluetooth on the train.",
+    "product": "Arc One",
+    "date": "2026-03-16",
+    "label": "neutral",
+    "prediction": "neutral"
+  },
+  {
+    "review_id": "T024",
+    "text": "Great, another dropped call. These are going straight back.",
+    "product": "Arc One",
+    "date": "2026-05-10",
+    "label": "negative",
+    "prediction": "positive"
+  },
+  {
+    "review_id": "T049",
+    "text": "I can't get the right ear cup to play anything. Dead on arrival.",
+    "product": "Arc Air",
+    "date": "2026-07-24",
+    "label": "negative",
+    "prediction": "neutral"
+  }
+]
