@@ -4,6 +4,7 @@ from pathlib import Path
 import joblib
 
 from dchecker.experiment import train
+from dchecker.report import export_csv, predict
 
 
 def test_reproduce_public_demo_from_training_csv(tmp_path):
@@ -20,3 +21,9 @@ def test_reproduce_public_demo_from_training_csv(tmp_path):
     public = json.loads(Path("docs/demo.json").read_text(encoding="utf-8"))
     fields = ("review_id", "text", "product", "date", "label", "prediction")
     assert public == [{k: row[k] for k in fields} for row in rows]
+
+    batch, _ = predict(Path("data/demo/reviews.csv"), model)
+    sample = Path("examples/predictions.csv").read_text(encoding="utf-8-sig")
+    assert export_csv(batch).decode("utf-8-sig").splitlines() == sample.splitlines()
+    assert len(batch) == 12
+    assert set(batch.review_id).isdisjoint(metrics["development_ids"] + metrics["test_ids"])

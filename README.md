@@ -65,6 +65,17 @@ Ties prefer unigrams, then no weighting, then smaller C. The baseline uses the m
 frequent training label in each fold. The final fit uses all development examples.
 The test labels never select a model.
 
+## Batch prediction
+
+After training, run `python -m dchecker predict data/demo/reviews.csv`. The output is
+`artifacts/predictions.csv`. Use `--model` to choose another trusted pipeline and
+`--output` to choose a different CSV path. Compare the result with the
+[sample export](examples/predictions.csv). These 12 rows have no reference labels
+and play no part in evaluation.
+
+The export preserves the review IDs, text, product, date, prediction and row order.
+It prefixes spreadsheet formula-like values with an apostrophe to keep them as text.
+
 ## Input format
 
 Use a comma-separated UTF-8 file with a header. A byte order mark is accepted.

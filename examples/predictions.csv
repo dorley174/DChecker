@@ -1,0 +1,13 @@
+﻿review_id,text,product,date,prediction
+R001,The soft pads are still comfortable at the end of a long shift.,Arc One,2026-09-01,neutral
+R002,My last call dropped twice and now the left ear cup is silent. I'm done with these.,Arc Air,2026-09-03,neutral
+R003,I charged the headphones from my tablet adapter this morning.,Arc One,2026-09-09,neutral
+R004,"The bass is a bit heavy for me, but I love how clear the vocals are. Glad I bought them.",Arc Air,2026-09-15,negative
+R005,The case fits in the front pocket of my backpack.,Arc Air,2026-10-02,neutral
+R006,Sound quality is excellent but I can't wear them for more than a song. Back they go.,Arc One,2026-10-04,positive
+R007,The microphone works beautifully for calls from my kitchen.,Arc Air,2026-10-11,positive
+R008,The battery died before lunch on a full charge. Not happy.,Arc One,2026-10-23,neutral
+R009,I bought the black version with the detachable cable.,Arc Air,2026-11-02,neutral
+R010,"I love the noise cancellation on the train, especially in the mornings.",Arc One,2026-11-10,positive
+R011,Pairing failed on both phones. What a waste of time.,Arc Air,2026-11-14,neutral
+R012,The volume rocker is just above the power button.,Arc One,2026-11-19,negative
