@@ -34,3 +34,25 @@ python -m pip install -e ".[dev]"
 On macOS or Linux, activate with `source .venv/bin/activate`. Keep private inputs in
 `private/` and generated models and results in `artifacts/`. Both directories are ignored
 by Git. Remove personal identifiers before processing a file.
+
+## Input format
+
+Use a comma-separated UTF-8 file with a header. A byte order mark is accepted.
+Quote text containing a comma, a line break or a quotation mark using standard CSV rules.
+
+| Column | Usage |
+| --- | --- |
+| `text` | Required. Original review text, including punctuation and negations. |
+| `review_id` | Optional. If present, supply unique, nonempty IDs. Otherwise IDs use CSV line numbers. |
+| `product`, `date` | Optional. Leave unknown values blank. Dates must be valid calendar dates in `YYYY-MM-DD` format. |
+| `label` | Required for training. Use `negative`, `neutral`, `positive` or `unresolved`. |
+| `pilot`, `mixed`, `group_id` | Optional training annotations. See the [template](data/annotation_template.csv). |
+
+Only review text is used for classification. Ratings and unrecognized columns are
+discarded. The reader skips empty texts and counts duplicates across the **entire file**,
+ignoring case, differences in whitespace and Unicode compatibility forms. It keeps
+the first text and its metadata. Conflicting annotations or invalid dates cause an
+error. Unresolved rows are counted and excluded during training. Near-duplicate
+groups and removal of personal identifiers require human review.
+
+Run `python -m pytest` for the local test suite.
