@@ -65,6 +65,20 @@ Ties prefer unigrams, then no weighting, then smaller C. The baseline uses the m
 frequent training label in each fold. The final fit uses all development examples.
 The test labels never select a model.
 
+## Local dashboard
+
+After training in the default directory, run `python -m streamlit run app.py`
+and open <http://127.0.0.1:8501/>. The server binds to the local computer.
+It starts with the 12 example reviews. Upload a UTF-8 CSV (up to 10 MB) to
+replace them. Uploads are processed in memory and never sent to the public demo.
+
+- Product and inclusive date filters define the chart denominator. Active date
+  filters exclude undated rows. An empty group has no percentages.
+- The sentiment selector changes only the table and download. Expand **Read the
+  full text** to inspect a review by ID.
+- A warning flags fewer than 30 rows as a small sample. This threshold is an
+  interface convention. It does not imply statistical reliability above 30.
+
 ## Batch prediction
 
 After training, run `python -m dchecker predict data/demo/reviews.csv`. The output is
